@@ -27,6 +27,7 @@ coverage.xml
 *.db
 *.csv
 !tests/fixtures/*.csv
+!november.csv
 
 # Editors and OS
 .vscode/
