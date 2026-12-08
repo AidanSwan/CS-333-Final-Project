@@ -9,7 +9,7 @@ UNCATEGORIZED = "Uncategorized"
 
 @dataclass(frozen=True)
 class Rule:
-    
+
     keyword: str
     category: str
 

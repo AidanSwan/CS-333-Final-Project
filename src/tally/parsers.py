@@ -22,7 +22,7 @@ DATE_FORMATS = (
 
 @dataclass(frozen=True)
 class BankLayout:
-    
+
     date: str
     description: str
     amount: str | None = None

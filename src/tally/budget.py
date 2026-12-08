@@ -15,7 +15,7 @@ STATUS_UNBUDGETED = "unbudgeted"
 
 @dataclass(frozen=True)
 class BudgetLine:
-    
+
     category: str
     spent: Decimal
     limit: Decimal | None = None
@@ -62,6 +62,6 @@ def _sort_key(category: str) -> tuple[bool, str]:
 
 
 def compare(spending: Mapping[str, Decimal], budgets: Mapping[str, Decimal]) -> list[BudgetLine]:
-    
+
     categories = sorted(set(spending) | set(budgets), key=_sort_key)
     return [BudgetLine(c, spending.get(c, ZERO), budgets.get(c)) for c in categories]
