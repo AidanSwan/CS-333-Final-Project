@@ -13,7 +13,7 @@ pip install tally-budget
 ## Usage
 
 ```bash
-tally import november.csv --bank chase 
+tally import chase-november.csv --bank chase
 tally rules add starbucks Dining
 tally rules add "whole foods" Groceries
 tally rules list
@@ -41,6 +41,23 @@ tally export --month 2026-11 -o november-report.csv
 | `capitalone` | `Transaction Date` | `Description` | `Debit` / `Credit` (unsigned)           |
 | `discover`   | `Trans. Date`      | `Description` | `Amount` (purchases positive, flipped)  |
 | `generic`    | `Date`             | `Description` | `Amount` (signed)                       |
+
+### Sample report: `november.csv`
+
+`november.csv` in the repository root is an example of what `tally export` writes: the
+November 2026 report, one row per category.
+
+| Column      | Meaning                                                            |
+|-------------|--------------------------------------------------------------------|
+| `category`  | Spending category (`Uncategorized` when no rule matched)           |
+| `spent`     | Total spent in the category that month                             |
+| `budget`    | Limit set with `tally budget set`; empty if none                   |
+| `remaining` | `budget` minus `spent`; empty if there is no budget                |
+| `status`    | `ok`, `over budget`, or `unbudgeted` when no budget is set         |
+
+It is a report, not a bank export, so it can't be passed to `tally import`. It is the
+only CSV committed outside `tests/fixtures/`; `.gitignore` excludes all other `*.csv`
+exports.
 
 ## Development
 
