@@ -52,6 +52,11 @@ class ParserTests(unittest.TestCase):
 
 
 class ArgumentErrorTests(unittest.TestCase):
+    def setUp(self):
+        patcher = patch.dict(os.environ, {"PYTHON_COLORS": "0"})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def run_main(self, argv):
         stderr = io.StringIO()
         with contextlib.redirect_stderr(stderr):
