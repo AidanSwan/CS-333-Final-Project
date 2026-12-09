@@ -16,7 +16,9 @@ cd CS-333-Final-Project
 pip install .
 ```
 
-Once a release is published to PyPI, `pip install tally-budget` will also work.
+Or download the wheel (`.whl`) from the latest
+[release](https://github.com/AidanSwan/CS-333-Final-Project/releases/latest) and run
+`pip install tally_budget-<version>-py3-none-any.whl`.
 
 ## Usage
 
@@ -104,15 +106,31 @@ tests/
 * **`.github/workflows/ci.yml`** runs on every push and pull request on Python 3.11,
   3.12 and 3.13: Ruff, all tests under branch coverage (fails below 75%), `python -m build`,
   and uploads the HTML coverage report as an artifact.
-* **`.github/workflows/release.yml`** runs when a `v*` tag is pushed: re-runs CI, builds
-  the sdist and wheel, publishes to TestPyPI, installs from TestPyPI and runs
-  `tally --version`, publishes to PyPI, then creates a GitHub Release with generated notes.
+* **`.github/workflows/release.yml`** runs when a `v*` tag is pushed: re-runs CI, checks
+  the tag matches the `pyproject.toml` version, builds the sdist and wheel, and creates a
+  GitHub Release with generated notes and the sdist and wheel attached.
+  When the `PUBLISH_TO_PYPI` repository variable is `true`, it also publishes to TestPyPI,
+  installs from TestPyPI and runs `tally --version`, then publishes to PyPI.
 
-### One-time release setup
+### Releasing
+
+```bash
+git switch main
+git pull
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The tag must match `version` in `pyproject.toml`. Each release is listed on the
+repository's Releases page, where the wheel can be downloaded and installed with
+`pip install tally_budget-<version>-py3-none-any.whl`.
+
+### Optional PyPI publishing setup
 
 1. On both [PyPI](https://pypi.org/manage/account/publishing/) and
    [TestPyPI](https://test.pypi.org/manage/account/publishing/), add a *pending trusted
    publisher* for project `tally-budget`, this repository, workflow `release.yml`, and
    environment `pypi` / `testpypi` respectively.
 2. In the GitHub repository settings, create the `testpypi` and `pypi` environments.
-3. Protect `main`: require pull requests and the CI checks to pass before merging.
+3. Under Settings → Secrets and variables → Actions → Variables, add `PUBLISH_TO_PYPI`
+   with the value `true`.
