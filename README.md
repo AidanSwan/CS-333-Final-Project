@@ -8,12 +8,22 @@ CS 333 Testing and DevOps final project (Aidan Swan).
 
 ## Install
 
-pip install tally-budget
+Install from a clone of this repository (Python 3.11 or newer):
+
+```bash
+git clone https://github.com/AidanSwan/CS-333-Final-Project.git
+cd CS-333-Final-Project
+pip install .
+```
+
+Once a release is published to PyPI, `pip install tally-budget` will also work.
 
 ## Usage
 
+Run from the repository root to try it on the sample exports in `tests/fixtures/`:
+
 ```bash
-tally import chase-november.csv --bank chase
+tally import tests/fixtures/chase_november.csv --bank chase
 tally rules add starbucks Dining
 tally rules add "whole foods" Groceries
 tally rules list
@@ -61,15 +71,18 @@ exports.
 
 ## Development
 
+Activate the virtual environment with `source .venv/bin/activate` on macOS and Linux, or
+`.venv\Scripts\activate` on Windows.
+
 ```bash
 python -m venv .venv
-.venv\Scripts\activate            
+source .venv/bin/activate
 pip install -e ".[dev]"
 
 ruff check .
 coverage run -m unittest discover -s tests
-coverage report                   
-coverage html                     
+coverage report
+coverage html
 python -m build
 ```
 
